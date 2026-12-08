@@ -21,6 +21,10 @@ dev = [
     "ruff>=0.17.6",
 ]
 
+[tool.vercel.scripts]
+# Runs on Vercel after dependencies are installed: migrations, then optional demo data.
+build = "python -m scripts.deploy"
+
 [tool.ruff]
 line-length = 100
 target-version = "py313"

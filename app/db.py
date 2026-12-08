@@ -24,7 +24,16 @@ class Base(DeclarativeBase):
 
 @lru_cache
 def get_engine() -> Engine:
-    return create_engine(get_settings().database_url, pool_pre_ping=True)
+    return create_engine(
+        get_settings().database_url,
+        pool_pre_ping=True,
+        # Small pool: on serverless hosting each instance handles few concurrent requests.
+        pool_size=5,
+        max_overflow=5,
+        # Server-side prepared statements don't survive connection poolers in
+        # transaction mode (PgBouncer, Neon's pooled URL), so turn them off.
+        connect_args={"prepare_threshold": None},
+    )
 
 
 @lru_cache
