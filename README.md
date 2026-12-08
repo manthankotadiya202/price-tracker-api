@@ -2,6 +2,8 @@
 
 A small REST API for tracking product prices over time. Record what an item costs, see its price history and statistics, and get a list of items that have dropped to your target price.
 
+**Live API: [price-tracker-api-ashen.vercel.app/docs](https://price-tracker-api-ashen.vercel.app/docs)**. Try `GET /items`, `GET /alerts` or `GET /items/1/stats` in the interactive docs. Write requests need an API key.
+
 **Python 3.13 · FastAPI · PostgreSQL · SQLAlchemy 2 · Alembic · Pytest · Docker · GitHub Actions**
 
 ## Features
