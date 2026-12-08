@@ -6,9 +6,19 @@ from pydantic import AwareDatetime
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.schemas import ItemCreate, ItemPage, ItemRead, ItemUpdate, PriceCreate, PriceRead
+from app.models import Item
+from app.schemas import (
+    ItemCreate,
+    ItemPage,
+    ItemRead,
+    ItemUpdate,
+    PriceCreate,
+    PriceRead,
+    PriceStats,
+)
 from app.security import require_api_key
 from app.services import items as service
+from app.services.stats import get_stats
 
 router = APIRouter(prefix="/items", tags=["items"])
 
@@ -110,3 +120,16 @@ def list_prices(
         PriceRead.model_validate(p)
         for p in service.list_prices(db, item_id, limit=limit, since=since_value)
     ]
+
+
+@router.get("/{item_id}/stats", response_model=PriceStats, responses=NOT_FOUND)
+def item_stats(
+    item_id: int,
+    db: DbSession,
+    days: Annotated[int, Query(ge=1, le=365, description="Window size in days")] = 30,
+) -> PriceStats:
+    """Lowest, highest, average and latest price over the last `days` days."""
+    item = db.get(Item, item_id)
+    if item is None:
+        raise _not_found(item_id)
+    return get_stats(db, item, days=days)
