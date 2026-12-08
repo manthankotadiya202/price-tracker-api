@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import health, items
+from app.api import alerts, health, items
 
 
 def create_app() -> FastAPI:
@@ -11,6 +11,7 @@ def create_app() -> FastAPI:
     )
     app.include_router(health.router)
     app.include_router(items.router)
+    app.include_router(alerts.router)
     return app
 
 

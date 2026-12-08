@@ -114,3 +114,33 @@ class PriceRead(BaseModel):
     item_id: int
     price_cents: int
     observed_at: datetime
+
+
+class PriceStats(BaseModel):
+    item_id: int
+    currency: str
+    days: int = Field(description="Size of the window the stats cover, ending now.")
+    count: int
+    latest_price_cents: int | None
+    lowest_price_cents: int | None
+    lowest_observed_at: datetime | None
+    highest_price_cents: int | None
+    average_price_cents: int | None = Field(description="Rounded half up to whole cents.")
+    change_cents: int | None = Field(
+        description="Latest price minus the first price in the window."
+    )
+    change_percent: float | None
+    target_price_cents: int | None
+    below_target: bool | None = Field(description="Null when there is no target or no price yet.")
+
+
+class AlertRead(BaseModel):
+    item_id: int
+    name: str
+    url: str | None
+    currency: str
+    target_price_cents: int
+    latest_price_cents: int
+    latest_observed_at: datetime
+    savings_cents: int
+    percent_below_target: float
