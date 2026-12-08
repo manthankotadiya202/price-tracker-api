@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import health
+from app.api import health, items
 
 
 def create_app() -> FastAPI:
@@ -10,6 +10,7 @@ def create_app() -> FastAPI:
         description="Track product prices over time and get alerted when they drop below a target.",
     )
     app.include_router(health.router)
+    app.include_router(items.router)
     return app
 
 
