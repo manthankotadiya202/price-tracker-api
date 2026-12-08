@@ -14,9 +14,7 @@ htmlcov/
 .env.*
 !.env.example
 
-# Editors / local tool files
+# Editors
 .idea/
 .vscode/
 .DS_Store
-AGENTS.md
-CLAUDE.md
