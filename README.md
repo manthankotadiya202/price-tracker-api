@@ -66,6 +66,14 @@ uv run python -m scripts.seed    # optional
 uv run uvicorn app.main:app --reload
 ```
 
+### On Vercel
+
+The API is deployed on Vercel (which runs FastAPI as a serverless function) with a Neon Postgres database:
+
+- Vercel finds `app.main:app` on its own.
+- `[tool.vercel.scripts] build` runs `scripts/deploy.py` on every deploy: it applies Alembic migrations over the direct (unpooled) connection, then loads demo data if `SEED_ON_DEPLOY=true`.
+- Plain `postgres://` URLs from the host are rewritten to use the psycopg 3 driver, and server-side prepared statements are off so the pooled connection works.
+
 ## Example
 
 ```bash
