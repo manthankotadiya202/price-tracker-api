@@ -21,7 +21,7 @@ DEMO_ITEMS = [
 
 
 def main() -> None:
-    rng = random.Random(42)  # fixed seed so the demo data is the same every time
+    rng = random.Random(42)  # noqa: S311 - demo data, not security; fixed seed keeps it repeatable
     now = datetime.now(UTC)
     with get_sessionmaker()() as db:
         for name, url, target, start in DEMO_ITEMS:
